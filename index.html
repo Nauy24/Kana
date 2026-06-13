@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Học Kana Nhật Bản</title>
+
+<style>
+/* Reset cấu hình hệ thống */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f0ea;
+    color: #2c2c2c;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100vw;
+    padding: 12px;
+}
+
+/* 1. Bộ ẩn/hiện trên cùng */
+.top-options {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 500px;
+}
+.top-options label {
+    flex: 1;
+    text-align: center;
+    background: #fffdf8;
+    padding: 10px; 
+    border-radius: 20px;
+    box-shadow: 0 2px 6px rgba(0,0,0,.05);
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+/* 2. Thẻ Flashcard hiển thị chữ - Đẹp tự nhiên theo chiều ngang màn hình */
+.card {
+    position: relative; 
+    width: 100%;
+    max-width: 500px;
+    height: min(65vw, 320px); /* Tự co giãn theo chiều ngang của máy */
+    margin: 15px 0; 
+    background: #fffdf8;
+    border-radius: 20px; 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,.1);
+}
+
+.kana {
+    font-size: min(22vw, 90px); 
+    line-height: 1;
+    cursor: pointer;
+    user-select: none;
+}
+
+.romaji {
+    margin-top: 15px;
+    font-size: min(9vw, 46px);
+    cursor: pointer;
+    font-weight: 700;
+    color: #E88CA8;
+    user-select: none;
+}
+
+/* Màn che ẩn màu xanh dương lợt nhẹ dịu mắt */
+.hiddenText {
+    background: #bcdbff;
+    color: #bcdbff !important; 
+    border-radius: 10px;
+    padding: 0 12px;
+}
+
+/* Định vị số đếm thẻ nằm gọn ở góc dưới bên phải bên trong Card */
+.info {
+    position: absolute;
+    bottom: 12px;
+    right: 16px;
+    font-size: 13px;
+    color: #999;
+    font-weight: bold;
+}
+
+/* 3. Khu vực chứa 2 bảng chữ nằm ngang nhau */
+.filter-section {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    width: 100%;
+    max-width: 500px;
+    margin-bottom: 15px;
+}
+
+.group-container {
+    flex: 1;
+    background: #fffdf8;
+    padding: 10px; 
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0,0,0,.06);
+    text-align: left;
+}
+
+.group-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 4px;
+    margin-bottom: 8px;
+}
+.group-header strong {
+    font-size: 12px;
+    letter-spacing: 0.5px;
+}
+.group-header label {
+    font-size: 11px;
+    background: #eef5fc;
+    padding: 2px 5px;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+/* Lưới checkbox 2 cột nằm gọn trong khung */
+.checkbox-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px; 
+}
+
+.checkbox-grid label {
+    font-size: 11px; 
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+}
+.checkbox-grid input {
+    transform: scale(0.9);
+}
+
+/* 4. Thanh điều hướng dưới cùng */
+.navigation-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    max-width: 500px;
+}
+button {
+    flex: 1;
+    min-height: 46px; 
+    padding: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #000;
+    background: #DCEEFF;
+    border: 1.5px solid #000;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.15s;
+}
+button:hover { background: #CFE6FF; }
+button:active { transform: scale(0.97); }
+</style>
+</head>
+<body>
+
+<div class="top-options">
+    <label><input type="checkbox" id="cbHideKana"> Ẩn Kana</label>
+    <label><input type="checkbox" id="cbHideRomaji"> Ẩn Romaji</label>
+</div>
+
+<div class="card">
+    <div id="kana" class="kana"></div>
+    <div id="romaji" class="romaji"></div>
+    <div class="info" id="info"></div>
+</div>
+
+<div class="filter-section">
+    <div class="group-container">
+        <div class="group-header">
+            <strong>HIRAGANA</strong>
+            <label><input type="checkbox" id="allHira"> Tất cả</label>
+        </div>
+        <div class="checkbox-grid">
+            <label><input type="checkbox" id="hiraSeion" checked> Chữ đơn</label>
+            <label><input type="checkbox" id="hiraDakuon"> Đục âm</label>
+            <label><input type="checkbox" id="hiraYouon"> Âm ghép</label>
+            <label><input type="checkbox" id="hiraYouonDakuon"> Ghép đục</label>
+        </div>
+    </div>
+
+    <div class="group-container">
+        <div class="group-header">
+            <strong>KATAKANA</strong>
+            <label><input type="checkbox" id="allKata"> Tất cả</label>
+        </div>
+        <div class="checkbox-grid">
+            <label><input type="checkbox" id="kataSeion" checked> Chữ đơn</label>
+            <label><input type="checkbox" id="kataDakuon"> Đục âm</label>
+            <label><input type="checkbox" id="kataYouon"> Âm ghép</label>
+            <label><input type="checkbox" id="kataYouonDakuon"> Ghép đục</label>
+        </div>
+    </div>
+</div>
+
+<div class="navigation-buttons">
+    <button onclick="prevCard()">⬅ Trước</button>
+    <button onclick="shuffleCards()" style="display: inline-flex; align-items: center; justify-content: center; gap: 4px;">
+        <span style="font-size: 24px;">🔀</span> Trộn
+    </button>
+    <button onclick="nextCard()">Sau ➡</button>
+</div>
+
+<script src="kana-data.js"></script>
+
+<script>
+// Khai báo DOM chuẩn theo cấu trúc HTML mới
+const hiraSeion = document.getElementById("hiraSeion");
+const hiraDakuon = document.getElementById("hiraDakuon");
+const hiraYouon = document.getElementById("hiraYouon");
+const hiraYouonDakuon = document.getElementById("hiraYouonDakuon");
+const allHira = document.getElementById("allHira");
+
+const kataSeion = document.getElementById("kataSeion");
+const kataDakuon = document.getElementById("kataDakuon");
+const kataYouon = document.getElementById("kataYouon");
+const kataYouonDakuon = document.getElementById("kataYouonDakuon");
+const allKata = document.getElementById("allKata");
+
+const cbHideKana = document.getElementById("cbHideKana");
+const cbHideRomaji = document.getElementById("cbHideRomaji");
+const kanaEl = document.getElementById("kana");
+const romajiEl = document.getElementById("romaji");
+const infoEl = document.getElementById("info");
+
+let cards = [];
+let index = 0;
+let kanaVisible = true;
+let romajiVisible = true;
+
+// Hàm gộp dữ liệu
+function buildCards(){
+    cards = [];
+    if(hiraSeion.checked) cards.push(...hiraganaData);
+    if(hiraDakuon.checked) cards.push(...hiraDakuonData);
+    if(hiraYouon.checked) cards.push(...hiraYouonData);
+    if(hiraYouonDakuon.checked) cards.push(...hiraYouonDakuonData);
+
+    if(kataSeion.checked) cards.push(...katakanaData);
+    if(kataDakuon.checked) cards.push(...kataDakuonData);
+    if(kataYouon.checked) cards.push(...kataYouonData);
+    if(kataYouonDakuon.checked) cards.push(...kataYouonDakuonData);
+
+    if(cards.length === 0) cards = [["?", ""]];
+    index = 0;
+    resetHiddenState();
+    showCard();
+}
+
+function resetHiddenState(){
+    kanaVisible = !cbHideKana.checked;
+    romajiVisible = !cbHideRomaji.checked;
+}
+
+function showCard(){
+    kanaEl.textContent = cards[index][0];
+    romajiEl.textContent = cards[index][1];
+    kanaEl.classList.remove("hiddenText");
+    romajiEl.classList.remove("hiddenText");
+
+    if(cbHideKana.checked && !kanaVisible) kanaEl.classList.add("hiddenText");
+    if(cbHideRomaji.checked && !romajiVisible) romajiEl.classList.add("hiddenText");
+
+    infoEl.textContent = `${index + 1} / ${cards.length}`;
+}
+
+function nextCard(){
+    index = (index + 1) % cards.length;
+    resetHiddenState();
+    showCard();
+}
+
+function prevCard(){
+    index = (index - 1 + cards.length) % cards.length;
+    resetHiddenState();
+    showCard();
+}
+
+function shuffleCards(){
+    for(let i = cards.length - 1; i > 0; i--){
+        const j = Math.floor(Math.random() * (i + 1));
+        [cards[i], cards[j]] = [cards[j], cards[i]];
+    }
+    index = 0;
+    resetHiddenState();
+    showCard();
+}
+
+// Xử lý sự kiện tương tác trực tiếp
+kanaEl.addEventListener("click", () => { kanaVisible = true; showCard(); });
+romajiEl.addEventListener("click", () => { romajiVisible = true; showCard(); });
+cbHideKana.addEventListener("change", () => { kanaVisible = !cbHideKana.checked; showCard(); });
+cbHideRomaji.addEventListener("change", () => { romajiVisible = !cbHideRomaji.checked; showCard(); });
+
+// Sự kiện Checkbox "Tất cả" riêng biệt cho từng bảng
+allHira.addEventListener("change", () => {
+    const checked = allHira.checked;
+    [hiraSeion, hiraDakuon, hiraYouon, hiraYouonDakuon].forEach(cb => cb.checked = checked);
+    buildCards();
+});
+
+allKata.addEventListener("change", () => {
+    const checked = allKata.checked;
+    [kataSeion, kataDakuon, kataYouon, kataYouonDakuon].forEach(cb => cb.checked = checked);
+    buildCards();
+});
+
+// Đồng bộ trạng thái từ các checkbox con ngược về nút "Tất cả"
+const subCheckboxes = [
+    hiraSeion, hiraDakuon, hiraYouon, hiraYouonDakuon,
+    kataSeion, kataDakuon, kataYouon, kataYouonDakuon
+];
+
+subCheckboxes.forEach(cb => {
+    cb.addEventListener("change", () => {
+        if (!hiraSeion.checked || !hiraDakuon.checked || !hiraYouon.checked || !hiraYouonDakuon.checked) {
+            allHira.checked = false;
+        }
+        if (!kataSeion.checked || !kataDakuon.checked || !kataYouon.checked || !kataYouonDakuon.checked) {
+            allKata.checked = false;
+        }
+        buildCards();
+    });
+});
+
+// Khởi chạy ứng dụng
+buildCards();
+</script>
+
+</body>
+</html>

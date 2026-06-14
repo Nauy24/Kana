@@ -1,4 +1,4 @@
-
+<!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
@@ -47,10 +47,10 @@ body {
 
 /* 2. Thẻ Flashcard hiển thị chữ - Tự co giãn thông minh */
 .card {
-    position: relative; /* Điểm neo cố định cho số đếm thẻ 1/92 ở góc */
+    position: relative; 
     width: 100%;
     max-width: 500px;
-    height: min(65vw, 300px); /* Tự động co giãn theo chiều ngang điện thoại */
+    height: min(65vw, 300px); 
     margin: 15px 0; 
     background: #fffdf8;
     border-radius: 20px; 
@@ -62,7 +62,7 @@ body {
 }
 
 .kana {
-    font-size: min(22vw, 95px); 
+    font-size: min(22vw, 90px); 
     line-height: 1;
     cursor: pointer;
     user-select: none;
@@ -70,7 +70,7 @@ body {
 
 .romaji {
     margin-top: 15px;
-    font-size: min(9vw, 50px);
+    font-size: min(9vw, 46px);
     cursor: pointer;
     font-weight: 700;
     color: #E88CA8;
@@ -137,27 +137,27 @@ body {
     gap: 2px;
 }
 
-/* Lưới checkbox 2 cột hiện đại */
+/* Lưới checkbox hàng dọc gọn gàng sau khi gộp */
 .checkbox-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 6px; 
+    display: flex;
+    flex-direction: column;
+    gap: 8px; 
 }
 
 .checkbox-grid label {
-    font-size: 11px; 
+    font-size: 12px; 
     display: flex;
     align-items: center;
-    gap: 3px;
+    gap: 5px;
     cursor: pointer;
     user-select: none;
     white-space: nowrap;
 }
 .checkbox-grid input {
-    transform: scale(0.9);
+    transform: scale(1);
 }
 
-/* 4. Thanh điều hướng dưới cùng - Đã dàn ngang đều 4 nút lấp đầy màn hình */
+/* 4. Thanh điều hướng dưới cùng - 4 nút to dày dàn ngang 100% màn hình */
 .navigation-buttons {
     display: flex;
     justify-content: center;
@@ -167,14 +167,14 @@ body {
     max-width: 500px;
 }
 button {
-    flex: 1; /* Giúp 4 nút tự động chia đều khoảng trống bằng nhau */
-    min-height: 48px; 
+    flex: 1; 
+    min-height: 52px; /* Chiều cao dày dặn dễ bấm */
     padding: 6px;
-    font-size: 22px; /* Phóng to icon cho dễ bấm */
-    font-weight: 600;
+    font-size: 28px; /* Icon to rõ ràng */
+    font-weight: 900; /* Nét chữ siêu dày */
     color: #000;
     background: #DCEEFF;
-    border: 1.5px solid #000;
+    border: 2px solid #000; /* Viền dày đồng bộ */
     border-radius: 12px;
     cursor: pointer;
     display: inline-flex;
@@ -207,10 +207,8 @@ button:active { transform: scale(0.95); }
         </div>
         <div class="checkbox-grid">
             <label><input type="checkbox" id="hiraSeion" checked> Chữ đơn</label>
-            <label><input type="checkbox" id="hiraDakuon"> Tenten</label>
-            <label><input type="checkbox" id="hiraHandakuon"> Maru</label>
-            <label><input type="checkbox" id="hiraYouon"> Âm ghép</label>
-            <label><input type="checkbox" id="hiraYouonDakuon"> Ghép đục</label>
+            <label><input type="checkbox" id="hiraDakuonMaru"> Biến âm (Tenten/Maru)</label>
+            <label><input type="checkbox" id="hiraYouonGop"> Âm ghép (Đơn/Đục)</label>
         </div>
     </div>
 
@@ -221,10 +219,8 @@ button:active { transform: scale(0.95); }
         </div>
         <div class="checkbox-grid">
             <label><input type="checkbox" id="kataSeion" checked> Chữ đơn</label>
-            <label><input type="checkbox" id="kataDakuon"> Tenten</label>
-            <label><input type="checkbox" id="kataHandakuon"> Maru</label>
-            <label><input type="checkbox" id="kataYouon"> Âm ghép</label>
-            <label><input type="checkbox" id="kataYouonDakuon"> Ghép đục</label>
+            <label><input type="checkbox" id="kataDakuonMaru"> Biến âm (Tenten/Maru)</label>
+            <label><input type="checkbox" id="kataYouonGop"> Âm ghép (Đơn/Đục)</label>
         </div>
     </div>
 </div>
@@ -239,19 +235,15 @@ button:active { transform: scale(0.95); }
 <script src="kana-data.js"></script>
 
 <script>
-// Khai báo DOM chuẩn theo cấu trúc HTML mới
+// Khai báo các biến DOM mới sau khi gộp nhóm
 const hiraSeion = document.getElementById("hiraSeion");
-const hiraDakuon = document.getElementById("hiraDakuon");
-const hiraHandakuon = document.getElementById("hiraHandakuon");
-const hiraYouon = document.getElementById("hiraYouon");
-const hiraYouonDakuon = document.getElementById("hiraYouonDakuon");
+const hiraDakuonMaru = document.getElementById("hiraDakuonMaru");
+const hiraYouonGop = document.getElementById("hiraYouonGop");
 const allHira = document.getElementById("allHira");
 
 const kataSeion = document.getElementById("kataSeion");
-const kataDakuon = document.getElementById("kataDakuon");
-const kataHandakuon = document.getElementById("kataHandakuon");
-const kataYouon = document.getElementById("kataYouon");
-const kataYouonDakuon = document.getElementById("kataYouonDakuon");
+const kataDakuonMaru = document.getElementById("kataDakuonMaru");
+const kataYouonGop = document.getElementById("kataYouonGop");
 const allKata = document.getElementById("allKata");
 
 const cbHideKana = document.getElementById("cbHideKana");
@@ -265,19 +257,31 @@ let index = 0;
 let kanaVisible = true;
 let romajiVisible = true;
 
+// Xử lý nạp dữ liệu thông minh khi gộp checkbox
 function buildCards(){
     cards = [];
+    
+    // HIRAGANA
     if(hiraSeion.checked) cards.push(...hiraganaData);
-    if(hiraDakuon.checked) cards.push(...hiraDakuonData);
-    if(hiraHandakuon.checked) cards.push(...hiraHandakuonData);
-    if(hiraYouon.checked) cards.push(...hiraYouonData);
-    if(hiraYouonDakuon.checked) cards.push(...hiraYouonDakuonData);
+    if(hiraDakuonMaru.checked) {
+        cards.push(...hiraDakuonData);  // Nạp Tenten
+        cards.push(...hiraHandakuonData); // Nạp Maru
+    }
+    if(hiraYouonGop.checked) {
+        cards.push(...hiraYouonData); // Nạp Ghép đơn
+        cards.push(...hiraYouonDakuonData); // Nạp Ghép đục
+    }
 
+    // KATAKANA
     if(kataSeion.checked) cards.push(...katakanaData);
-    if(kataDakuon.checked) cards.push(...kataDakuonData);
-    if(kataHandakuon.checked) cards.push(...kataHandakuonData);
-    if(kataYouon.checked) cards.push(...kataYouonData);
-    if(kataYouonDakuon.checked) cards.push(...kataYouonDakuonData);
+    if(kataDakuonMaru.checked) {
+        cards.push(...kataDakuonData);  // Nạp Tenten
+        cards.push(...kataHandakuonData); // Nạp Maru
+    }
+    if(kataYouonGop.checked) {
+        cards.push(...kataYouonData); // Nạp Ghép đơn
+        cards.push(...kataYouonDakuonData); // Nạp Ghép đục
+    }
 
     if(cards.length === 0) cards = [["?", ""]];
     index = 0;
@@ -324,22 +328,17 @@ function shuffleCards(){
     showCard();
 }
 
-// Chức năng phát âm tiếng Nhật mẫu (Sử dụng API giọng nói SpeechSynthesis tích hợp sẵn của điện thoại)
+// Phát âm
 function speakCard(){
     if('speechSynthesis' in window) {
-        // Hủy các giọng nói đang phát dở trước đó để tránh bị chồng âm
         window.speechSynthesis.cancel();
-        
-        // Lấy ký tự Kana hiện tại để phát âm
         const textToSpeak = cards[index][0];
         if (textToSpeak && textToSpeak !== "?") {
             const utterance = new SpeechSynthesisUtterance(textToSpeak);
-            utterance.lang = 'ja-JP'; // Ép trình duyệt sử dụng ngôn ngữ tiếng Nhật chuẩn
-            utterance.rate = 0.8;    // Tốc độ phát âm hơi chậm một chút để người học dễ nghe
+            utterance.lang = 'ja-JP';
+            utterance.rate = 0.8;
             window.speechSynthesis.speak(utterance);
         }
-    } else {
-        alert("Thiết bị của bạn không hỗ trợ tính năng phát âm này.");
     }
 }
 
@@ -348,21 +347,23 @@ romajiEl.addEventListener("click", () => { romajiVisible = true; showCard(); });
 cbHideKana.addEventListener("change", () => { kanaVisible = !cbHideKana.checked; showCard(); });
 cbHideRomaji.addEventListener("change", () => { romajiVisible = !cbHideRomaji.checked; showCard(); });
 
+// Sự kiện nút "Tất cả"
 allHira.addEventListener("change", () => {
     const checked = allHira.checked;
-    [hiraSeion, hiraDakuon, hiraHandakuon, hiraYouon, hiraYouonDakuon].forEach(cb => cb.checked = checked);
+    [hiraSeion, hiraDakuonMaru, hiraYouonGop].forEach(cb => cb.checked = checked);
     buildCards();
 });
 
 allKata.addEventListener("change", () => {
     const checked = allKata.checked;
-    [kataSeion, kataDakuon, kataHandakuon, kataYouon, kataYouonDakuon].forEach(cb => cb.checked = checked);
+    [kataSeion, kataDakuonMaru, kataYouonGop].forEach(cb => cb.checked = checked);
     buildCards();
 });
 
+// Đồng bộ ngược từ nút con lên nút "Tất cả"
 const listCheckboxes = [
-    hiraSeion, hiraDakuon, hiraHandakuon, hiraYouon, hiraYouonDakuon,
-    kataSeion, kataDakuon, kataHandakuon, kataYouon, kataYouonDakuon
+    hiraSeion, hiraDakuonMaru, hiraYouonGop,
+    kataSeion, kataDakuonMaru, kataYouonGop
 ];
 
 listCheckboxes.forEach(cb => {
